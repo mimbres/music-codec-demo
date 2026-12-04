@@ -5,8 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When Audio Sounds Right but Notes Go Missing: Neural Audio Codecs Through the Lens of Music Transcription</title>
   <style>
+    :root { color-scheme: light dark; }
     body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color-scheme: light dark; }
-    header { padding-bottom: 0.35rem; margin-bottom: 1.5rem; border-bottom: 1px solid #8886; }
+    .study-header {
+      --ink: #152f50;
+      --muted: #465b71;
+      --rule: #c7d1da;
+      margin-bottom: 1.75rem;
+      padding: 0.9rem 0 1.4rem;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .study-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+    .study-date { color: var(--muted); font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.06em; }
+    .poster-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.35rem 0;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+    .poster-link:hover { text-decoration-thickness: 2px; }
+    .poster-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .study-header h1 { margin: 1.2rem 0 0; }
+    .study-title {
+      display: block;
+      font: 500 clamp(2.15rem, 6.5vw, 3.55rem)/1.03 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.04em;
+    }
+    .study-title > span, .study-title em { display: block; text-wrap: balance; }
+    .study-subtitle { display: block; margin-top: 0.8rem; font: 500 clamp(1rem, 2.2vw, 1.2rem)/1.4 system-ui, sans-serif; }
+    .study-authors { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.875rem; }
+    .study-event { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+    .study-event a { color: inherit; text-underline-offset: 0.15em; }
+    @media (prefers-color-scheme: dark) {
+      .study-header { --ink: #e2ebf5; --muted: #aec1d4; --rule: #495765; }
+    }
     audio { width: min(100%, 25rem); vertical-align: middle; }
     summary { cursor: pointer; font-weight: 600; }
     table { width: 100%; border-collapse: collapse; }
@@ -22,12 +61,15 @@
 </head>
 <body>
   <main>
-    <header>
-      <h1>When Audio Sounds Right but Notes Go Missing:<br>Neural Audio Codecs Through the Lens of Music Transcription</h1>
-      <p>Sungkyun Chang, Simon Dixon and Emmanouil Benetos</p>
-      <p>Poster presentation at the <a href="https://www.qmul.ac.uk/dmrn/dmrn21/">DMRN+21 Digital Music Research Network Workshop</a><br>
-        King’s College London · <time datetime="2026-12-11">11 December 2026</time></p>
-      <p><a href="neural_audio_codec_poster_chang2026.pdf" download>Download poster (PDF)</a></p>
+    <header class="study-header">
+      <div class="study-tools">
+        <time class="study-date" datetime="2026-12-11">11 December 2026</time>
+        <a class="poster-link" href="./neural_audio_codec_poster_chang2026.pdf" download><span aria-hidden="true">↓</span> Download poster (PDF)</a>
+      </div>
+      <h1><span class="study-title"><span>When Audio Sounds Right</span> <em>but Notes Go Missing:</em></span>
+        <span class="study-subtitle">Neural Audio Codecs Through the Lens of Music Transcription</span></h1>
+      <p class="study-authors">Sungkyun Chang · Simon Dixon · Emmanouil Benetos</p>
+      <p class="study-event"><a href="https://www.qmul.ac.uk/dmrn/dmrn21/">DMRN+21 Digital Music Research Network Workshop</a> · King’s College London</p>
     </header>
     <p>Seven versions of the same 20-second excerpt.</p>
     <p>Listen to A–G and find any degraded clips in which you can’t make out the individual notes.</p>
